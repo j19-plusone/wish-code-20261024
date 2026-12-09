@@ -1,8 +1,12 @@
 'use strict';
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const safe=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function read(key,fallback){try{let x=JSON.parse(localStorage.getItem('tianchang-'+key));return x??fallback}catch{return fallback}}
-function save(key,value){try{localStorage.setItem('tianchang-'+key,JSON.stringify(value));return true}catch{toast(T('浏览器未能保存，请先下载备份。','Could not save in this browser. Please export a backup.'));return false}}
+// v2.2.0 privacy: anything the visitor types (wishes, lamps, ritual requests, contributions, nickname) is session-only (cleared when the tab closes); only progress/settings (zone, entered) stay in localStorage. Legacy copies are removed.
+const SESSION_KEYS=['wishes','lamps','requests','contributions','profile'];
+const store=key=>SESSION_KEYS.includes(key)?sessionStorage:localStorage;
+SESSION_KEYS.forEach(k=>{try{localStorage.removeItem('tianchang-'+k)}catch{}});
+function read(key,fallback){try{let x=JSON.parse(store(key).getItem('tianchang-'+key));return x??fallback}catch{return fallback}}
+function save(key,value){try{store(key).setItem('tianchang-'+key,JSON.stringify(value));return true}catch{toast(T('浏览器未能保存，请先下载备份。','Could not save in this browser. Please export a backup.'));return false}}
 let lang=WishLanguage.initial(),room='courtyard',zone=read('zone',Intl.DateTimeFormat().resolvedOptions().timeZone||'Europe/Zurich'),previewHour=null;
 let wishes=read('wishes',[]),lamps=read('lamps',[]),requests=read('requests',[]),contributions=read('contributions',[]),profile=read('profile',{name:'云岚',hue:0,gender:'male'});
 for(let key of ['wishes','lamps','requests','contributions']){if(!Array.isArray(read(key,[])))save(key,[])}

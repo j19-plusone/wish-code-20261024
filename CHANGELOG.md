@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.2.0 — 2026-12-09
+- Privacy notice page `privacy.html` (中文, English, Deutsch, Français, Italiano; other languages show English; language switcher follows the site's saved language). Describes only what the code does: no backend, no accounts, no analytics, no cookies; Stripe, OpenStreetMap Nominatim, Google links, browser speech and GitHub Pages hosting named as the third parties involved. Contact via GitHub Issues.
+- Location only after a click: the page no longer asks for geolocation on load. A button in the sky panel ("Use my location for the real sky", 14 languages) requests it with `enableHighAccuracy:false`; the choice is not remembered. Until then a generic sky preview is shown. The nearby-resource search shows a one-line note (14 languages) that an approximate location will be used and can be declined.
+- Burn-after-reading: the wish and the reading are never persisted. `wc_pending` is only written for the Stripe round trip, carries a timestamp, is deleted the moment the page reads it on `?paid=` return, ignored after 1 hour and removed on any normal load; unlocked categories (`wc_unlocked`) now live in memory only and apply to the current reading (legacy localStorage copies from v2.1.0 are removed on load). Wish input and result are cleared on "new wish" and when leaving the page. Tianchang wishes, lamps, ritual drafts, contributions and nickname/avatar moved from localStorage to sessionStorage (legacy copies removed); only time zone and the "entered" flag stay.
+- "Download result" button on the result (free reading and unlocked detailed readings): generates `WishCode_Reading_YYYYMMDD_HHMM.txt` in the browser (no upload). Burn-after-reading notice shown under the result (中文, English, Deutsch, Français, Italiano; others English).
+- Footer link "Privacy" (14 languages, keeps `?lang=`) on the home page and in Tianchang, plus link to the open-source repository. New shared `footer.js`.
+- README: new Privacy section; version v2.2.0.
+
 ## v2.1.0 — 2026-12-09
 - Stripe payments: the unlock button now opens the Stripe Payment Link of the selected category (love, career, study, promotion, friendship, family; CHF with a EUR 9.90 option). The reading (wish, numbers, language, category, currency) is saved in localStorage first.
 - Return from Stripe (`/?paid=<category>`): the reading is restored, the category is unlocked (kept in localStorage) and the detailed reading opens. `?paid=annual` / `?paid=lifetime` unlock all six categories (no membership UI yet). The return is not verified server-side (static site).
