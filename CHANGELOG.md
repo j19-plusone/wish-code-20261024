@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.1.0 — 2026-12-09
+- Stripe payments: the unlock button now opens the Stripe Payment Link of the selected category (love, career, study, promotion, friendship, family; CHF with a EUR 9.90 option). The reading (wish, numbers, language, category, currency) is saved in localStorage first.
+- Return from Stripe (`/?paid=<category>`): the reading is restored, the category is unlocked (kept in localStorage) and the detailed reading opens. `?paid=annual` / `?paid=lifetime` unlock all six categories (no membership UI yet). The return is not verified server-side (static site).
+- New Stage 2 detailed reading: line-by-line hexagram analysis, timing window with dates, action plan; written in 中文, English and Deutsch (other languages show English). Entertainment-only note included.
+- Demo wording and the "(demo)" suffix removed from the unlock button in all 14 languages; replaced by a note that payment is handled by Stripe. The Stripe link cannot be told to use EUR (only `locale` is passed), so the currency is chosen at checkout.
+- Open source: MIT LICENSE added, README rewritten (run/deploy notes, payments caveat, credits).
+- Builds on Wishcode 2.0 (2026-11-29); Tianchang Temple section unchanged.
+
 ## v0.9.2 — 2026-11-11
 - Official Wish Code logo in the hero: circular asset feathered into the cosmic background, subtle glow pulse (respects prefers-reduced-motion; the text ring does not rotate)
 - Favicon (32×32), apple-touch icon (180×180, taiji and trigram centre) and Open Graph image (1200×630)
