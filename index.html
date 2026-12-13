@@ -139,6 +139,7 @@ ul{padding-left:20px}
 #wishFounder .wf-signature{margin-block-start:18px;color:#e2ca85;font:italic clamp(1.35rem,3vw,1.95rem)/1.2 Georgia,"Times New Roman",serif}
 #wishFounder[lang="zh"] .wf-signature{font-style:normal}
 #wishFounder .wf-role{margin-block-start:4px;color:#c8d4e6;font-size:.88rem}
+#wishFounder[lang="en"] :is(.wf-signature,.wf-role){text-align:right}
 #wishFounder [hidden]{display:none}
 @media(max-width:540px){#wishFounder{grid-template-columns:1fr;gap:24px;margin-block-start:34px}#wishFounder .wf-portrait{max-width:min(64vw,210px)}}
 </style></head><body>
@@ -170,7 +171,7 @@ ul{padding-left:20px}
       <h2 id="wishFounderTitle">Founder’s Message</h2>
       <blockquote id="wishFounderQuote">May everyone’s dreams come true. Make a wish of your own, or help make someone else’s wish come true.</blockquote>
       <p id="wishFounderName" class="wf-signature">Jessica Sage</p>
-      <p id="wishFounderRole" class="wf-role" hidden></p>
+      <p id="wishFounderRole" class="wf-role">Civilization architect</p>
     </div>
   </section>
   <div class="updated" id="updated">Updated 2026-12-09 20:59 Europe/Zurich</div>
@@ -800,7 +801,8 @@ function applyWishFounderMessage(language){
  document.getElementById('wishFounderQuote').textContent=quote;
  document.getElementById('wishFounderName').textContent=name;
  const role=document.getElementById('wishFounderRole');
- role.textContent=zh?'文明架构师':'';role.hidden=!zh;
+ const en=card.lang==='en';
+ role.textContent=zh?'文明架构师':en?'Civilization architect':'';role.hidden=!(zh||en);
 }
 function applyLang(){applyWishFounderMessage(lang);const U=L[lang].ui;$('langSel').value=lang;document.querySelectorAll('[data-i]').forEach(e=>e.textContent=U[e.dataset.i]);$('wishIn').placeholder=U.ph;$('brandSub').textContent=U.brandSub;document.title='Wish Code · '+U.brandSub+' — Make a wish come true';document.documentElement.lang=L[lang].voice;document.documentElement.dir=['ar','fa'].includes(lang)?'rtl':'ltr';setBtn();$('micBtn').title=U.mic;$('micBtn').setAttribute('aria-label',U.mic);renderSkyPanel();if(last)render(last)}
 $('langSel').onchange=e=>{lang=e.target.value;WishLanguage.select(lang);try{projectSky()}catch(_){};TTS.stop();applyLang()};
