@@ -282,7 +282,17 @@ fulfill.innerHTML='<header class="ws-head" style="margin-top:0"><h2 id="fulfillT
 result.after(purify);
 if(temple)$('wsTempleSlot').append(temple);
 purify.after(fulfill);
+// v2.4.0: on temple.html (回愿) the page supplies its own hero; add relay copy + links there
+const TEMPLE_PAGE=document.body.dataset.page==='temple';
+if(TEMPLE_PAGE){
+  const tp=document.createElement('div');tp.id='tpLinks';tp.className='ws-next';
+  tp.innerHTML='<a class="ws-btn" id="tpEnter" href="./tianchang/?enter=1"></a><a class="ws-btn ws-ghost" id="tpWishes" href="./#wishes"></a><a class="ws-btn ws-ghost" id="tpHome" href="./"></a>';
+  fulfill.after(tp);
+}
 
+// v2.4.0 回愿 page strings
+const RR2={zh:{ret:'回愿',relay:'心愿实现后，来天长观回愿，并帮助别人实现心愿，形成心愿接力。',list:'查看公开心愿',back:'← 返回 Wish Code'},en:{ret:'Return the Vow',relay:'When a wish comes true, come to Tianchang Temple to return the vow, and help others fulfil their wishes: a wish relay.',list:'See public wishes',back:'← Back to Wish Code'},de:{ret:'Gelübde einlösen',relay:'Wenn ein Wunsch wahr geworden ist, komm in den Tianchang-Tempel, um das Gelübde einzulösen, und hilf anderen, ihre Wünsche zu erfüllen: eine Wunsch-Staffel.',list:'Öffentliche Wünsche ansehen',back:'← Zurück zu Wish Code'},fr:{ret:'Rendre le vœu',relay:'Quand un vœu se réalise, venez au temple Tianchang pour rendre le vœu, et aidez d’autres à réaliser le leur : un relais de vœux.',list:'Voir les vœux publics',back:'← Retour à Wish Code'},it:{ret:'Sciogli il voto',relay:'Quando un desiderio si avvera, vieni al tempio Tianchang per sciogliere il voto e aiuta altri a realizzare i loro desideri: una staffetta dei desideri.',list:'Vedi i desideri pubblici',back:'← Torna a Wish Code'},es:{ret:'Cumplir la promesa',relay:'Cuando un deseo se cumple, ven al templo Tianchang para cumplir la promesa y ayuda a otros a cumplir los suyos: un relevo de deseos.',list:'Ver deseos públicos',back:'← Volver a Wish Code'},pt:{ret:'Cumprir a promessa',relay:'Quando um desejo se realiza, vem ao templo Tianchang cumprir a promessa e ajuda outros a realizar os seus: um testemunho de desejos.',list:'Ver desejos públicos',back:'← Voltar ao Wish Code'},sv:{ret:'Infria löftet',relay:'När en önskan gått i uppfyllelse, kom till Tianchang-templet för att infria löftet och hjälp andra att uppfylla sina: ett önskestafett.',list:'Se offentliga önskningar',back:'← Tillbaka till Wish Code'},fi:{ret:'Täytä lupaus',relay:'Kun toive toteutuu, tule Tianchang-temppeliin täyttämään lupaus ja auta muita toteuttamaan toiveensa: toiveiden viesti.',list:'Katso julkiset toiveet',back:'← Takaisin Wish Codeen'},ko:{ret:'소원 갚기',relay:'소원이 이루어지면 천장관에 와서 소원을 갚고, 다른 사람의 소원이 이루어지도록 도와주세요. 이것이 소원 릴레이입니다.',list:'공개 소원 보기',back:'← Wish Code로 돌아가기'},ja:{ret:'願いを返す',relay:'願いが叶ったら天長観へ来て願いを返し、ほかの人の願いが叶うお手伝いをしてください。それが願いのリレーです。',list:'公開の願いを見る',back:'← Wish Code に戻る'},th:{ret:'แก้บน',relay:'เมื่อความปรารถนาเป็นจริง มาที่เทียนฉางกวนเพื่อแก้บน และช่วยให้ความปรารถนาของผู้อื่นเป็นจริง เกิดเป็นการส่งต่อความปรารถนา',list:'ดูความปรารถนาสาธารณะ',back:'← กลับไป Wish Code'},ar:{ret:'أوفِ النذر',relay:'عندما تتحقق أمنية، تعال إلى معبد تيانتشانغ لتوفي النذر، وساعد الآخرين على تحقيق أمنياتهم: إنها سلسلة الأمنيات.',list:'عرض الأمنيات العامة',back:'→ العودة إلى Wish Code'},fa:{ret:'ادای نذر',relay:'وقتی آرزویی محقق شد، به معبد تیان‌چانگ بیایید تا نذر را ادا کنید و به دیگران کمک کنید آرزوهایشان محقق شود: این زنجیرهٔ آرزوهاست.',list:'دیدن آرزوهای عمومی',back:'→ بازگشت به Wish Code'}};
+const rr2=()=>RR2[curLang()]||RR2.en;
 // ---------- localization ----------
 let stepsMade=false,done=[],breathing=false;
 function render(){
@@ -296,6 +306,9 @@ function render(){
   if($('wsCards'))$('wsCards').innerHTML=[['predict',c.np,'Wish Predict','01',c.pd,'ws-predict'],['purify',c.nf,'Wish Purify','02',c.fd,'ws-purify'],['fulfill',c.nl,'Wish Fulfill','03',c.ld,'ws-fulfill']].map(x=>'<a class="ws-card '+x[5]+'" href="#'+x[0]+'" data-go="'+x[0]+'"><span class="ws-num">'+x[3]+'</span><strong>'+esc(x[1])+'</strong><span class="ws-en">'+x[2]+'</span><p>'+esc(x[4])+'</p></a>').join('');
   $('wsPairTypes').innerHTML=c.pair.map(p=>'<div>'+esc(p)+'</div>').join('');
   if(temple){const tt=temple.querySelector('.tc-entry-title');if(tt&&tt.firstChild&&tt.firstChild.nodeType===3)tt.firstChild.nodeValue=c.enter+' '}
+  if(TEMPLE_PAGE){const q=rr2();$('tpTitle').textContent=q.ret;$('tpRelay').textContent=q.relay;$('tpEnter').textContent=c.enter;$('tpWishes').textContent=q.list;$('tpHome').textContent=q.back;
+    $('tpEnter').href='./tianchang/?enter=1&lang='+curLang();$('tpWishes').href='./?lang='+curLang()+'#wishes';$('tpHome').href='./?lang='+curLang();
+    const nx=document.querySelector('#purify .ws-next a[data-go="fulfill"]');if(nx)nx.closest('.ws-next').hidden=true;}
   $('wsRelease').textContent=c.release;$('wsBreath').textContent=breathing?c.bStop:c.breath;
   if(stepsMade)renderSteps();
   if(breathing)breathLabel();
@@ -385,6 +398,7 @@ $('wsVow').onclick=()=>{
   placeNext();
   let s=$('wsNewWishNote');if(!s){s=document.createElement('p');s.className='ws-status';s.id='wsNewWishNote';home.querySelector('.sub').after(s)}
   s.textContent=t().vowDone;
+  if(TEMPLE_PAGE){location.href='./?lang='+curLang();return}
   history.replaceState(null,'',location.pathname+location.search+'#predict');
   home.scrollIntoView({behavior:'smooth',block:'start'});
   setTimeout(()=>$('wishIn').focus({preventScroll:true}),500);

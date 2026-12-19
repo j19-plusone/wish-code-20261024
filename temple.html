@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>回愿 · Return the Vow · 天长观 · Wish Code</title>
+<meta name="description" content="回愿 · Return the Vow: 心愿净化 and 天长观 · 三清山. When a wish comes true, return the vow and help others, a wish relay.">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#0a0c24">
+<link rel="canonical" href="https://wishcode.ch/temple.html">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#e8ecff;background:radial-gradient(ellipse at 50% 20%,#1a1f4a 0%,#0a0c24 45%,#020208 100%) fixed;min-height:100vh}
+#sky{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:22px 18px 60px;text-align:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13px}
+.top a{color:#cfd5ff;text-decoration:none;border:1px solid #6b74c9;border-radius:20px;padding:5px 14px}
+.top select{background:rgba(10,14,50,.65);color:#cfd5ff;border:1px solid #6b74c9;border-radius:20px;padding:5px 10px;font-size:13px}
+.tp-hero{margin:26px auto 0}
+.tp-hero h1{margin:0;font-weight:500;font-size:clamp(28px,6vw,40px);color:#f7ecc9;letter-spacing:.06em}
+.tp-hero .tp-en{display:block;margin-top:4px;font-size:13px;color:#b9a8ff;letter-spacing:.14em;text-transform:uppercase}
+.tp-relay{max-width:600px;margin:14px auto 0;font-size:15px;line-height:1.7;color:#d6dcf8}
+.updated{margin-top:14px;font-size:11px;color:#6e76b8;letter-spacing:.03em}
+.foot{margin-top:6px;font-size:11px;color:#6e76b8}.foot a{color:#8d96d8;text-decoration:underline}
+</style>
+<style id="tianchang-entry-style">
+.tc-entry{position:relative;display:flex;align-items:center;min-height:184px;margin:25px 0 5px;padding:25px 30px;border:1px solid #ceb57a66;border-radius:18px;overflow:hidden;text-align:start;text-decoration:none;color:#f5eacc;background:#19342a;isolation:isolate;box-shadow:0 15px 42px #0003}.tc-entry:before{content:'';position:absolute;inset:-8px;background:url('tianchang/assets/mountain-path.webp') 65% 48%/cover;z-index:-2;animation:tc-landscape 18s ease-in-out infinite alternate;transition:transform 1s}.tc-entry:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0d292be8,#142b2f9c 43%,#19372a08);z-index:-1}.tc-entry:hover:before{transform:scale(1.12)}.tc-entry:focus-visible{outline:3px solid #e8cb80;outline-offset:5px}.tc-entry-copy{display:block;position:relative}.tc-entry-kicker{display:block;font:9px sans-serif;letter-spacing:3px;color:#c7d4af;margin-bottom:8px}.tc-entry-title{font:33px Georgia,'Songti SC','SimSun',serif;letter-spacing:7px;color:#f0e5be;display:block}.tc-entry-title em{font:9px sans-serif;letter-spacing:2px;display:block;font-style:normal;margin-top:6px;color:#d4dcc2}.tc-entry-desc{font-size:11px;line-height:1.6;display:block;color:#c9dbc6;margin-top:12px;max-width:340px}.tc-entry-arrow{margin-left:auto;border:1px solid #e9e3bf77;color:#f2e7bd;border-radius:50%;height:44px;width:44px;display:grid;place-items:center;flex:none;font-size:22px;background:#163b2c55;backdrop-filter:blur(5px)}.tc-entry-free{font-size:9px;letter-spacing:1px;color:#eee6c2;position:absolute;bottom:14px;right:18px}.tc-cloud{position:absolute;bottom:5px;right:-8%;width:75%;height:30%;filter:blur(13px);background:linear-gradient(0deg,transparent,#e9f0d955,transparent);animation:tc-cloud 13s ease-in-out infinite alternate;pointer-events:none}@keyframes tc-landscape{to{background-position:69% 43%;transform:scale(1.05)}}@keyframes tc-cloud{to{transform:translateX(-22%)}}@media(max-width:550px){.tc-entry{padding:24px;min-height:185px;margin-top:20px}.tc-entry-title{font-size:29px}.tc-entry-desc{max-width:220px;font-size:10px}.tc-entry-arrow{height:35px;width:35px}.tc-entry-free{font-size:8px;bottom:10px;right:13px}.tc-entry-kicker{font-size:8px;letter-spacing:2px}}@media(prefers-reduced-motion:reduce){.tc-entry:before,.tc-cloud{animation:none;transition:none}}
+</style>
+<link rel="stylesheet" href="sections.css?v=240">
+</head><body data-page="temple">
+<canvas id="sky"></canvas>
+<div class="wrap">
+ <div class="top"><a id="tpBack" href="./">← Wish Code</a><select id="langSel" aria-label="Language"></select></div>
+ <header class="tp-hero"><h1 id="tpTitle">回愿</h1><span class="tp-en">Return the Vow</span><p class="tp-relay" id="tpRelay"></p></header>
+ <a class="tc-entry" href="./tianchang/?enter=1" id="tianchangEntry" aria-label="天长观 · 免费入观"><span class="tc-cloud" aria-hidden="true"></span><span class="tc-entry-copy"><span class="tc-entry-kicker" id="tcKicker">WISH CODE · A NEW WORLD</span><strong class="tc-entry-title">天长观<em>TIANCHANG TEMPLE</em></strong><span class="tc-entry-desc" id="tcDesc">循山而上，山门为你而开。静坐、诵经，让心愿在此生长。</span></span><span class="tc-entry-arrow" aria-hidden="true">↗</span><span class="tc-entry-free" id="tcFree">免费入观 · 自愿随喜</span></a>
+ <section id="home" hidden aria-hidden="true"><div class="wish"><input id="wishIn"></div><div class="sub"></div></section>
+ <section id="result" style="display:none"></section>
+ <div class="updated" id="updated">Updated 2026-12-19 19:07 Europe/Zurich</div>
+ <div class="foot"><a data-privacy-link data-base="privacy.html" href="privacy.html">Privacy</a> · <a href="https://github.com/j19-plusone/wish-code-20261024" target="_blank" rel="noopener">GitHub · MIT</a> · <a id="tpHome2" href="./">Wish Code</a></div>
+</div>
+<script src="./language.js?v=1"></script>
+<script>
+// minimal starfield + language selector for the 回愿 page
+(()=>{
+ const sel=document.getElementById('langSel');let lang=WishLanguage.initial();
+ sel.innerHTML=WishLanguage.options(lang);
+ const apply=()=>{document.documentElement.lang=lang;document.documentElement.dir=['ar','fa'].includes(lang)?'rtl':'ltr';
+  document.getElementById('tpBack').href='./?lang='+lang;document.getElementById('tpHome2').href='./?lang='+lang;
+  const e=document.getElementById('tianchangEntry');if(e)e.href='./tianchang/?enter=1&lang='+lang;};
+ sel.addEventListener('change',ev=>{lang=ev.target.value;WishLanguage.select(lang);apply()});apply();
+ const cv=document.getElementById('sky'),ctx=cv.getContext('2d');let W,H,pts=[];
+ function size(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;cv.style.width=innerWidth+'px';cv.style.height=innerHeight+'px';
+  pts=Array.from({length:Math.round(innerWidth*innerHeight/4500)},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.3+.3)*devicePixelRatio,a:Math.random(),s:Math.random()*.02+.005}))}
+ function draw(){ctx.clearRect(0,0,W,H);pts.forEach(p=>{p.a+=p.s;const al=.35+.45*Math.abs(Math.sin(p.a));ctx.fillStyle='rgba(220,225,255,'+al+')';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()});
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(draw)}
+ size();draw();addEventListener('resize',()=>{size();draw()});
+})();
+</script>
+<script src="./footer.js?v=1"></script>
+<script src="sections.js?v=240"></script>
+</body></html>

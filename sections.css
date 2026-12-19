@@ -84,3 +84,83 @@ textarea.ws-field{min-height:84px;resize:vertical}
 .reel.ws-ambient span{opacity:.8}
 @media(max-width:420px){#wsThree a{padding:9px 2px 8px}#wsThree b{font-size:13px}#wsThree small{font-size:10px}#wsThree i{font-size:23px}}
 #wsThree small[hidden]{display:none}
+
+/* ===== v2.4.0 wish relay MVP ===== */
+/* three items aligned one-to-one above the three reels (same widths and gaps) */
+#wsThree.ws-three-aligned{display:flex;justify-content:center;gap:clamp(10px,3vw,22px);max-width:none;margin:16px auto 10px}
+#wsThree.ws-three-aligned a{width:clamp(84px,24vw,140px);box-sizing:border-box;padding:9px 4px 8px;border-radius:16px}
+#wsThree.ws-three-aligned i{font-size:22px;margin-bottom:2px}
+#wsThree.ws-three-aligned b{font-size:15px}
+#wsThree.ws-three-aligned small{font-size:10.5px}
+.wc-ppnote{max-width:600px;margin:10px auto 0;font-size:12px;line-height:1.55;color:#9aa3dc}
+.wc-ppnote .wc-pp-pub{color:#b9a8ff}
+.wc-helperhint{margin:12px auto 0;font-size:12.5px;color:#cdbefd;letter-spacing:.04em}
+.wc-wishlist{max-width:700px;margin:30px auto 0;padding:20px clamp(12px,3vw,26px) 18px;border-radius:22px;border:1px solid rgba(255,215,122,.32);background:linear-gradient(165deg,rgba(48,31,86,.42),rgba(12,10,36,.78));scroll-margin-top:12px;text-align:center}
+.wc-wishlist h2{margin:0;font-weight:500;font-size:clamp(22px,4.5vw,28px);color:#f7ecc9;letter-spacing:.06em}
+.wc-listsub{margin:8px auto 14px;max-width:560px;font-size:13px;line-height:1.6;color:#c9cffd}
+.wc-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.wc-wishcard{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:16px;border:1px solid rgba(255,215,122,.55);background:rgba(20,14,52,.6);color:#e8ecff;text-decoration:none;text-align:start;box-shadow:0 0 18px rgba(255,215,122,.08);transition:border-color .25s,box-shadow .25s}
+.wc-wishcard:hover,.wc-wishcard:focus-visible{border-color:#ffe9a8;box-shadow:0 0 22px rgba(255,215,122,.25)}
+.wc-tag{align-self:flex-start;font-size:11px;padding:2px 9px;border-radius:999px;background:rgba(255,215,122,.18);color:#ffd77a;border:1px solid rgba(255,215,122,.45)}
+.wc-wishtext{margin:0;font-size:15px;line-height:1.55;color:#f3e7c4}
+.wc-wishmeta{margin:0;font-size:12px;color:#b9a8ff}
+.wc-open{font-size:12.5px;color:#ffd77a}
+.wc-relay{margin:16px 0 0;font-size:13px;line-height:1.6}
+.wc-relay a{color:#cdbefd}
+@media(max-width:620px){.wc-cards{grid-template-columns:1fr}}
+/* floating wishes in the starry background */
+#wcFloat{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.wc-fw{position:absolute;left:0;white-space:nowrap;font-size:14px;line-height:1.3;pointer-events:none;will-change:transform;animation-name:wcDrift;animation-timing-function:linear;animation-iteration-count:infinite;transition:opacity .6s}
+.wc-fw-deco{color:rgba(205,214,255,.42);text-shadow:0 0 8px rgba(140,150,255,.35)}
+.wc-fw-real{pointer-events:auto;color:#ffe9a8;text-decoration:none;padding:5px 12px;border-radius:999px;border:1px solid rgba(255,215,122,.55);background:rgba(30,20,60,.55);box-shadow:0 0 14px rgba(255,215,122,.25);font-size:14.5px}
+.wc-fw-real:hover,.wc-fw-real:focus-visible{background:rgba(60,40,100,.75);border-color:#ffe9a8}
+.wc-fw-hide{opacity:0!important;pointer-events:none!important}
+@keyframes wcDrift{from{transform:translateX(var(--x0)) translateY(0)}50%{transform:translateX(calc(var(--x0) + var(--dx)/2)) translateY(-14px)}to{transform:translateX(calc(var(--x0) + var(--dx))) translateY(0)}}
+@media(max-width:700px){.wc-fw{font-size:12.5px}.wc-fw-real{font-size:13px;padding:4px 10px}}
+@media(prefers-reduced-motion:reduce){.wc-fw{animation:none;transform:none}}
+/* wish detail page */
+body[data-page="wish"] .wrap{max-width:720px}
+.wd-card{margin:22px auto 0;padding:22px clamp(14px,4vw,32px) 24px;border-radius:24px;border:1px solid rgba(255,215,122,.45);background:linear-gradient(165deg,rgba(48,31,86,.5),rgba(12,10,36,.82));text-align:start}
+.wd-card h1{margin:10px 0 16px;font-weight:500;font-size:clamp(20px,4.6vw,28px);line-height:1.5;color:#f7ecc9;text-align:start}
+.wd-rows{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:10px 18px;font-size:15px}
+.wd-rows dt{color:#ffd77a;white-space:nowrap}
+.wd-rows dd{margin:0;color:#e8ecff;line-height:1.6}
+.wd-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;justify-content:center}
+.wd-actions .ws-btn{min-width:150px}
+.wd-note{margin:16px 0 0;font-size:12px;color:#9aa3dc;text-align:center;line-height:1.5}
+.wd-shareout{min-height:1.2em;margin:10px 0 0;font-size:12.5px;color:#c8ffd9;text-align:center;word-break:break-all}
+/* temple page */
+body[data-page="temple"] #home,body[data-page="temple"] #result,body[data-page="temple"] #predictNext{display:none!important}
+body[data-page="temple"] .tc-entry{margin-top:18px}
+/* v2.4.0: sky band for floating wishes on narrow screens */
+#wcSkyBand{display:none}
+@media(max-width:699px){
+  #wcSkyBand{display:block;position:relative;height:230px;margin:14px -18px 0;overflow:hidden}
+  #wcSkyBand #wcFloat{position:absolute;inset:0;z-index:2}
+  #wcSkyBand .wc-fw-deco{color:rgba(205,214,255,.6)}
+}
+/* v2.4.0: compact the top on phones so the floating-wish sky band starts within the first screen */
+@media(max-width:699px){
+  .wrap{padding-top:14px}
+  .logo-hero{margin-top:8px}
+  #home h1{margin:6px 0 4px}
+  #home .sub{margin-bottom:12px}
+  #wcSkyBand{height:250px}
+}
+.wc-skytop{display:none}
+@media(max-width:699px){
+  .wc-skytop{display:block;position:absolute;z-index:2;pointer-events:none;overflow:hidden}
+  .wc-fw-side{font-size:11.5px;line-height:1.35;color:rgba(205,214,255,.62);padding:0 2px}
+}
+@keyframes wcBob{from{transform:translateY(0)}to{transform:translateY(-9px)}}
+@media(max-width:699px) and (min-height:740px){
+  .logo-hero{width:clamp(120px,33vw,170px)}
+  #home .wish{margin-bottom:14px}
+  #wcPrivacyNote{margin-top:6px}
+  #wsThree.ws-three-aligned{margin-top:10px;margin-bottom:8px}
+  #home .reels{margin-bottom:12px}
+  .reel{height:clamp(96px,26vw,140px)}
+  #wcHelperHint{margin-top:8px}
+  #wcSkyBand{margin-top:8px}
+}
+.wc-skytop-nofit{visibility:hidden}

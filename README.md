@@ -5,7 +5,7 @@
 - Live site: https://wishcode.ch/
 - Source (open source, MIT): https://github.com/j19-plusone/wish-code-20261024
 
-Version v2.3.2 · 2026-12-19. Wish Code is an entertainment AI-divination web app, first shown at the Zurich Hackathon (27–28 Nov 2026). Formerly "Miracle Code / 奇迹代码".
+Version v2.4.0 · 2026-12-19. Wish Code is an entertainment AI-divination web app, first shown at the Zurich Hackathon (27–28 Nov 2026). Formerly "Miracle Code / 奇迹代码".
 
 Silently make a wish, spin three 1–99 slot reels, and get a Meihua Yishu (梅花易数) I Ching reading (primary / process / outcome hexagrams, five-element Body/Use) with a 0–100 fortune score, strengths, weaknesses and advice — framed by the real night sky above you (IAU 88 constellations computed for your location and time).
 

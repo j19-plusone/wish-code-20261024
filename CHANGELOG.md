@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.4.0 — 2026-12-19
+- Wish-relay MVP. The homepage is simplified: 心愿净化 and 心愿实现 are no longer on the main page. Under the wish input, the three items are now 许愿 · Make a Wish / 领愿 · Claim a Wish / 回愿 · Return the Vow (bilingual in all 14 languages), aligned one-to-one above the three number reels.
+- 许愿 keeps the existing wish input and reading flow (Stripe unlocks, download, burn-after-reading). 领愿 scrolls to the list of public wishes. 回愿 opens the new temple.html, which holds the moved purification and 天长观 / 三清山 content plus the wish-relay copy.
+- New small line under Start: 领愿人 点击心愿 助力实现 (translated in all languages).
+- Floating wishes in the starry background: Jessica's two public wishes (highlighted, clickable) and six decorative example wishes (not clickable). On phones they drift in a sky band under the Start hint, with decorative wishes beside the logo.
+- New wishes.json with the public wishes (translated into all 14 languages). Each public wish has a static page: /w/birthday-0519/ and /w/cofounder/, with Open Graph tags, details, 领愿 · I can help (mailto to info@wishcode.ch), share (Web Share API or copy link) and a link home.
+- Public/private note under the wish input: private by default; publishing a public wish is coming soon.
+- Privacy page: new section on private wishes (burn-after-reading, nothing stored) and public wishes (only wishes the wisher chooses to publish; currently only Jessica's, curated by the site owner).
+
 ## v2.3.2 — 2026-12-19
 - The "01 / 02 / 03" numbers are removed from the three section items below the wish input (all languages) and from the small labels above the 心愿净化 and 心愿实现 section headers. No numbering remains on the page.
 
