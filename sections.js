@@ -251,11 +251,11 @@ if(wcNav)wcNav.hidden=true;
 three.after(reels);
 function renderThree(){
   const c=t();
-  three.innerHTML=[['predict',c.np,'Wish Predict','✧','01'],['purify',c.nf,'Wish Purify','☯','02'],['fulfill',c.nl,'Wish Fulfill','✦','03']].map(x=>'<a href="#'+x[0]+'" data-go="'+x[0]+'" aria-label="'+esc(x[1])+' · '+x[2]+'"><i>'+x[3]+'</i><b><span class="ws-n">'+x[4]+'</span> '+esc(x[1])+'</b><small'+(x[1]===x[2]?' hidden':'')+'>'+x[2]+'</small></a>').join('');
+  three.innerHTML=[['predict',c.np,'Wish Predict','✧','01'],['purify',c.nf,'Wish Purify','☯','02'],['fulfill',c.nl,'Wish Fulfill','✦','03']].map(x=>'<a href="#'+x[0]+'" data-go="'+x[0]+'" aria-label="'+esc(x[1])+' · '+x[2]+'"><i>'+x[3]+'</i><b>'+esc(x[1])+'</b><small'+(x[1]===x[2]?' hidden':'')+'>'+x[2]+'</small></a>').join('');
 }
 
 const purify=document.createElement('section');purify.id='purify';purify.setAttribute('aria-labelledby','purifyTitle');
-purify.innerHTML='<header class="ws-head" style="margin-top:0"><span class="ws-num">02</span><h2 id="purifyTitle" data-ws="nf"></h2><span class="ws-en">Wish Purify</span><p data-ws="uTitle"></p></header>'
+purify.innerHTML='<header class="ws-head" style="margin-top:0"><h2 id="purifyTitle" data-ws="nf"></h2><span class="ws-en">Wish Purify</span><p data-ws="uTitle"></p></header>'
 +'<img class="ws-mountain" src="tianchang/assets/mountain-path.webp" width="1200" height="600" loading="lazy" decoding="async" alt="三清山 · Sanqing Mountain">'
 +'<p class="ws-sub" data-ws="uDesc" style="color:#d6e3d8;line-height:1.6"></p>'
 +'<div class="ws-block"><label class="ws-sub" for="wsWorry" data-ws="wLbl" style="display:block"></label><textarea class="ws-field" id="wsWorry" maxlength="280" autocomplete="off"></textarea>'
@@ -268,7 +268,7 @@ purify.innerHTML='<header class="ws-head" style="margin-top:0"><span class="ws-n
 +'<div class="ws-next"><a class="ws-btn" href="#fulfill" data-go="fulfill" data-ws="toFulfill"></a></div>';
 
 const fulfill=document.createElement('section');fulfill.id='fulfill';fulfill.setAttribute('aria-labelledby','fulfillTitle');
-fulfill.innerHTML='<header class="ws-head" style="margin-top:0"><span class="ws-num">03</span><h2 id="fulfillTitle" data-ws="nl"></h2><span class="ws-en">Wish Fulfill</span><p data-ws="lTitle"></p></header>'
+fulfill.innerHTML='<header class="ws-head" style="margin-top:0"><h2 id="fulfillTitle" data-ws="nl"></h2><span class="ws-en">Wish Fulfill</span><p data-ws="lTitle"></p></header>'
 +'<p class="ws-sub" data-ws="lDesc" style="text-align:center;line-height:1.6"></p>'
 +'<div class="ws-block"><label class="ws-sub" for="wsWish" data-ws="yourWish" style="display:block"></label><input class="ws-field" id="wsWish" maxlength="200" autocomplete="off">'
 +'<div class="ws-actions"><button type="button" class="ws-btn" id="wsMake" data-ws="make"></button></div>'

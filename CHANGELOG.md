@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.3.2 — 2026-12-19
+- The "01 / 02 / 03" numbers are removed from the three section items below the wish input (all languages) and from the small labels above the 心愿净化 and 心愿实现 section headers. No numbering remains on the page.
+
 ## v2.3.1 — 2026-12-19
 - Homepage layout (Jessica's review on her phone): the entry to the three sections now sits directly below the wish input. The top navigation, the flow strip and the three cards above the logo, and the "01 心愿预测" header above the logo, are removed.
 - The row of five small items under the input (预测心愿, 加持心愿, 助力心愿, 净化心愿, 配对心愿) is replaced by exactly three items: 01 心愿预测 · Wish Predict, 02 心愿净化 · Wish Purify, 03 心愿实现 · Wish Fulfill, with bilingual labels in all 14 site languages (the English subtitle is omitted when the page is in English). Each item jumps to its section.
