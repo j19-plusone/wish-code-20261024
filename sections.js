@@ -236,16 +236,23 @@ if(!home||!result||!sel)return;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 // ---------- DOM ----------
-const nav=document.createElement('div');nav.id='wcSections';
-nav.innerHTML='<nav class="ws-nav" aria-label="Wish Code" id="wsNav"></nav><div class="ws-flow" id="wsFlow" aria-hidden="true"></div><div class="ws-cards" id="wsCards"></div>';
-document.querySelector('.wrap .top').after(nav);
-
-const predictHead=document.createElement('header');predictHead.className='ws-head';predictHead.id='predict';
-predictHead.innerHTML='<span class="ws-num">01</span><h2 data-ws="np"></h2><span class="ws-en">Wish Predict</span><p data-ws="pDesc"></p>';
-home.before(predictHead);
+// v2.3.1: the top nav/cards and the "01 心愿预测" header above the logo are removed; the entry to the three
+// sections is the row of 3 items directly below the wish input. #home is the 心愿预测 anchor.
+home.id='home';
 const predictNext=document.createElement('div');predictNext.className='ws-next';predictNext.id='predictNext';
 predictNext.innerHTML='<a class="ws-btn" href="#purify" data-go="purify" data-ws="toPurify"></a>';
-home.after(predictNext); // must be in the DOM before the first render()
+result.after(predictNext); // shown only while a reading is displayed
+
+const wcNav=$('wcNav'),vstat=$('vstat'),reels=home.querySelector('.reels');
+const three=document.createElement('nav');three.id='wsThree';three.setAttribute('aria-label','Wish Code');
+// order below the input: voice status → 3 section items → 3 number reels → start button
+if(wcNav)wcNav.hidden=true;
+(vstat||home.querySelector('.wish')).after(three);
+three.after(reels);
+function renderThree(){
+  const c=t();
+  three.innerHTML=[['predict',c.np,'Wish Predict','✧','01'],['purify',c.nf,'Wish Purify','☯','02'],['fulfill',c.nl,'Wish Fulfill','✦','03']].map(x=>'<a href="#'+x[0]+'" data-go="'+x[0]+'" aria-label="'+esc(x[1])+' · '+x[2]+'"><i>'+x[3]+'</i><b><span class="ws-n">'+x[4]+'</span> '+esc(x[1])+'</b><small'+(x[1]===x[2]?' hidden':'')+'>'+x[2]+'</small></a>').join('');
+}
 
 const purify=document.createElement('section');purify.id='purify';purify.setAttribute('aria-labelledby','purifyTitle');
 purify.innerHTML='<header class="ws-head" style="margin-top:0"><span class="ws-num">02</span><h2 id="purifyTitle" data-ws="nf"></h2><span class="ws-en">Wish Purify</span><p data-ws="uTitle"></p></header>'
@@ -282,23 +289,24 @@ function render(){
   const c=t(),L=curLang();
   document.querySelectorAll('[data-ws]').forEach(e=>{e.textContent=c[e.dataset.ws]});
   $('wsWorry').placeholder=c.wPh;$('wsWish').placeholder=c.wishPh;
+  renderThree();
   const arrow=['ar','fa'].includes(L)?'←':'→';
-  $('wsNav').innerHTML=[['predict',c.np,'Wish Predict','01'],['purify',c.nf,'Wish Purify','02'],['fulfill',c.nl,'Wish Fulfill','03']].map(x=>'<a href="#'+x[0]+'" data-go="'+x[0]+'"><i>'+x[3]+'</i><b>'+esc(x[1])+'</b><small>'+x[2]+'</small></a>').join('');
-  $('wsFlow').innerHTML=c.flow.map(s=>'<span>'+esc(s)+'</span>').join('<em>'+arrow+'</em>')+'<em>↺</em>';
-  $('wsCards').innerHTML=[['predict',c.np,'Wish Predict','01',c.pd,'ws-predict'],['purify',c.nf,'Wish Purify','02',c.fd,'ws-purify'],['fulfill',c.nl,'Wish Fulfill','03',c.ld,'ws-fulfill']].map(x=>'<a class="ws-card '+x[5]+'" href="#'+x[0]+'" data-go="'+x[0]+'"><span class="ws-num">'+x[3]+'</span><strong>'+esc(x[1])+'</strong><span class="ws-en">'+x[2]+'</span><p>'+esc(x[4])+'</p></a>').join('');
+  if($('wsNav'))$('wsNav').innerHTML=[['predict',c.np,'Wish Predict','01'],['purify',c.nf,'Wish Purify','02'],['fulfill',c.nl,'Wish Fulfill','03']].map(x=>'<a href="#'+x[0]+'" data-go="'+x[0]+'"><i>'+x[3]+'</i><b>'+esc(x[1])+'</b><small>'+x[2]+'</small></a>').join('');
+  if($('wsFlow'))$('wsFlow').innerHTML=c.flow.map(s=>'<span>'+esc(s)+'</span>').join('<em>'+arrow+'</em>')+'<em>↺</em>';
+  if($('wsCards'))$('wsCards').innerHTML=[['predict',c.np,'Wish Predict','01',c.pd,'ws-predict'],['purify',c.nf,'Wish Purify','02',c.fd,'ws-purify'],['fulfill',c.nl,'Wish Fulfill','03',c.ld,'ws-fulfill']].map(x=>'<a class="ws-card '+x[5]+'" href="#'+x[0]+'" data-go="'+x[0]+'"><span class="ws-num">'+x[3]+'</span><strong>'+esc(x[1])+'</strong><span class="ws-en">'+x[2]+'</span><p>'+esc(x[4])+'</p></a>').join('');
   $('wsPairTypes').innerHTML=c.pair.map(p=>'<div>'+esc(p)+'</div>').join('');
   if(temple){const tt=temple.querySelector('.tc-entry-title');if(tt&&tt.firstChild&&tt.firstChild.nodeType===3)tt.firstChild.nodeValue=c.enter+' '}
   $('wsRelease').textContent=c.release;$('wsBreath').textContent=breathing?c.bStop:c.breath;
   if(stepsMade)renderSteps();
   if(breathing)breathLabel();
 }
-function placeNext(){if(result.style.display!=='none'&&result.innerHTML.trim())result.after(predictNext);else home.after(predictNext)}
+function placeNext(){predictNext.hidden=!(result.style.display!=='none'&&result.innerHTML.trim())}
 
 // ---------- navigation ----------
 const readingShown=()=>result.style.display!=='none'&&result.innerHTML.trim();
 function go(target,opts={}){
   let el;
-  if(target==='predict'){home.classList.add('wc-reading');el=readingShown()?result:predictHead}
+  if(target==='predict'){el=readingShown()?result:home}
   else el=$(target);
   if(!el)return;
   el.scrollIntoView({behavior:opts.instant?'auto':'smooth',block:'start'});
@@ -374,11 +382,11 @@ $('wsVow').onclick=()=>{
   worry.value='';stage.textContent='';status.textContent='';$('wsWish').value='';done=[];stepsMade=false;$('wsSteps').innerHTML='';$('wsPlan').hidden=true;$('wsShareOut').textContent='';
   const again=$('again');
   if(again)again.click();else{$('wishIn').value='';result.innerHTML='';result.style.display='none';home.style.display='block'}
-  home.classList.add('wc-reading');placeNext();
-  let s=$('wsNewWishNote');if(!s){s=document.createElement('p');s.className='ws-status';s.id='wsNewWishNote';predictHead.append(s)}
+  placeNext();
+  let s=$('wsNewWishNote');if(!s){s=document.createElement('p');s.className='ws-status';s.id='wsNewWishNote';home.querySelector('.sub').after(s)}
   s.textContent=t().vowDone;
   history.replaceState(null,'',location.pathname+location.search+'#predict');
-  predictHead.scrollIntoView({behavior:'smooth',block:'start'});
+  home.scrollIntoView({behavior:'smooth',block:'start'});
   setTimeout(()=>$('wishIn').focus({preventScroll:true}),500);
 };
 
@@ -389,13 +397,36 @@ let renderLang=curLang();
 sel.addEventListener('change',()=>setTimeout(()=>{renderLang=curLang();render()},0));
 new MutationObserver(()=>setTimeout(()=>{if(curLang()!==renderLang){renderLang=curLang();render()}},0)).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 render();placeNext();
-if(readingShown())home.classList.add('wc-reading');
+if(readingShown())
 function initialNav(){
   const h=location.hash.replace('#','');
-  if(readingShown())home.classList.add('wc-reading');
+  if(readingShown())
   if(['predict','purify','fulfill'].includes(h))setTimeout(()=>go(h,{instant:true}),80);
   else if(readingShown())setTimeout(()=>result.scrollIntoView({block:'start'}),80);
 }
 if(document.readyState==='complete')initialNav();else addEventListener('load',initialNav);
+// ---------- v2.3.1: ambient rolling of the 3 number-code reels ----------
+// While idle (no reading running, no result shown) the reels roll continuously. Starting a reading hands the
+// reels over to the existing start()/stop() logic, which produces the result exactly as before.
+(()=>{
+  const rs=[0,1,2].map(i=>$('r'+i));if(rs.some(r=>!r))return;
+  const spinBtn=$('spinBtn');
+  let amb=null;
+  const idle=()=>!(typeof spinning!=='undefined'&&spinning)&&!(typeof stopping!=='undefined'&&stopping)&&!readingShown()&&home.style.display!=='none';
+  function tick(){rs.forEach(r=>{r.firstChild.textContent=String(1+Math.floor(Math.random()*99)).padStart(2,'0')})}
+  function sync(){
+    if(idle()){if(!amb){rs.forEach(r=>r.classList.add('spin','ws-ambient'));tick();amb=setInterval(tick,reduce?1400:90)}}
+    else if(amb){clearInterval(amb);amb=null;rs.forEach(r=>r.classList.remove('ws-ambient'))}
+  }
+  // capture phase: runs before the button's own handler, so the ambient loop never competes with a reading
+  spinBtn.addEventListener('click',()=>{if(amb&&!(typeof spinning!=='undefined'&&spinning)){clearInterval(amb);amb=null;rs.forEach(r=>r.classList.remove('ws-ambient'))}},true);
+  spinBtn.addEventListener('click',()=>setTimeout(sync,0));
+  new MutationObserver(sync).observe(result,{attributes:true,attributeFilter:['style'],childList:true});
+  new MutationObserver(sync).observe(home,{attributes:true,attributeFilter:['style']});
+  document.addEventListener('click',e=>{if(e.target.closest('#again'))setTimeout(sync,0)});
+  setInterval(sync,1000);
+  sync();
+  try{window.WishSections.ambient=()=>!!amb}catch(e){}
+})();
 window.WishSections={go,langs:Object.keys(T)};
 })();

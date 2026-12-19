@@ -1,5 +1,13 @@
 # Changelog
 
+## v2.3.1 — 2026-12-19
+- Homepage layout (Jessica's review on her phone): the entry to the three sections now sits directly below the wish input. The top navigation, the flow strip and the three cards above the logo, and the "01 心愿预测" header above the logo, are removed.
+- The row of five small items under the input (预测心愿, 加持心愿, 助力心愿, 净化心愿, 配对心愿) is replaced by exactly three items: 01 心愿预测 · Wish Predict, 02 心愿净化 · Wish Purify, 03 心愿实现 · Wish Fulfill, with bilingual labels in all 14 site languages (the English subtitle is omitted when the page is in English). Each item jumps to its section.
+- The three number-code reels and the start button are directly below the three items and visible from the start. While idle, the reels roll continuously as an ambient animation. Starting a reading hands the reels to the existing start/stop logic, so the reading, result, Stripe unlocks and paid return work as before; the reels resume rolling for a new wish.
+- The nearby-resource search (send button and Enter in the wish box) is unchanged; the old 配对心愿 shortcut is gone with the five-item row.
+- Founder's Message (创始人寄语) text changed to "让我们心愿相连，编织最美好的世界。Wish Code 实现梦想。" with translations in all 14 languages (en: "Let our wishes connect and weave the most beautiful world. Wish Code makes dreams come true.").
+- Stripe buttons, download result, privacy link and burn-after-reading unchanged.
+
 ## v2.3.0 — 2026-12-19
 - Three sections forming the loop 预测 → 净化 → 实现 → 还愿 → 新心愿 (Predict → Purify → Fulfill → Give thanks → New wish): a top navigation and three homepage cards link to the three sections. Labels and copy in all 14 site languages (中文, English, Deutsch, Français, Italiano, Español, Português, Svenska, Suomi, 한국어, 日本語, ไทย, العربية, فارسی); English names Wish Predict, Wish Purify, Wish Fulfill.
 - 01 心愿预测 · Wish Predict: the existing wish input, three-number / 易经 · 梅花易数 · 星象 reading, read-aloud, share, download result, burn-after-reading and the six Stripe 9.90 category unlocks with the paid-return flow, unchanged. Choosing it in the navigation reveals the number reels (same as the existing 预测心愿 button). A "Next: Wish Purify" link follows the section.

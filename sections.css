@@ -66,3 +66,21 @@ textarea.ws-field{min-height:84px;resize:vertical}
 .ws-breath[hidden],#wsPlan[hidden]{display:none}
 #wsMist{height:0}
 #wsWorryText{display:none}
+
+/* v2.3.1: three section items directly below the wish input; reels always visible and rolling */
+#wcNav[hidden]{display:none!important}
+#home:not(.wc-reading) .reels,#home:not(.wc-reading) .btns{display:flex}
+#home:not(.wc-reading) .hint,#home:not(.wc-reading) .skyp{display:block}
+#home .reels{margin:6px 0 22px}
+#home{scroll-margin-top:12px}
+#wsThree{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:600px;margin:18px auto 16px}
+#wsThree a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px 9px;border-radius:16px;border:1px solid rgba(197,168,92,.4);background:rgba(20,14,52,.45);color:#e8dfff;text-decoration:none;line-height:1.25;transition:border-color .25s,box-shadow .25s}
+#wsThree a:hover,#wsThree a:focus-visible{border-color:#ffd77a;box-shadow:0 0 14px rgba(255,215,122,.25)}
+#wsThree i{font-style:normal;font-size:26px;color:#d8aaff;margin-bottom:4px}
+#wsThree b{font-weight:600;font-size:14px;color:#f3e7c4}
+#wsThree b .ws-n{color:#ffd77a;font-size:11px;letter-spacing:.1em;margin-inline-end:2px}
+#wsThree small{font-size:11px;color:#b9a8ff;letter-spacing:.04em}
+#predictNext[hidden]{display:none}
+.reel.ws-ambient span{opacity:.8}
+@media(max-width:420px){#wsThree a{padding:9px 2px 8px}#wsThree b{font-size:13px}#wsThree small{font-size:10px}#wsThree i{font-size:23px}}
+#wsThree small[hidden]{display:none}
